@@ -6,4 +6,11 @@ export async function fetchG1Pokemons() {
     throw new Error("Failed to fetch G1 Pokemons");
   }
   const data = await response.json();
+  const deatiledPokemons = await Promise.all(
+    data.results.map(async (pokemon) => {
+      const pokemonResponse = await fetch(pokemon.url);
+      return pokemonResponse.json();
+    }),
+  );
+  return deatiledPokemons;
 }
