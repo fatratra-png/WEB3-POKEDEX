@@ -1,6 +1,5 @@
 import { TYPE_COLORS } from "../constants/typeColors";
-
-export const PokemonCard = ({ pokemon }) => {
+const PokemonCard = ({ pokemon }) => {
   const { id, name, image, types, description } = pokemon;
 
   return (
@@ -19,3 +18,5 @@ export const PokemonCard = ({ pokemon }) => {
     </>
   );
 };
+
+export default PokemonCard;

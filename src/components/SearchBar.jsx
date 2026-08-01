@@ -1,4 +1,4 @@
-export const SearchBar = ({ value, onChange }) => {
+const SearchBar = ({ value, onChange }) => {
   return (
     <input
       type="text"
@@ -8,3 +8,5 @@ export const SearchBar = ({ value, onChange }) => {
     />
   );
 };
+
+export default SearchBar;

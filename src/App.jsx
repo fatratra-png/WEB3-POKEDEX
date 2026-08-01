@@ -1,9 +1,12 @@
+import { useState } from "react";
 import "./App.css";
-import { SearchBar } from "./components/SearchBar";
+import SearchBar from "./components/SearchBar";
+import PokemonCard from "./components/PokemonCard";
+import { usePokemon } from "./hooks/usePokemon";
 
-export const App = () => {
-  const { pokemons, setPokemons } = userPokemon();
-  const { search, setSearch } = useState("");
+export default function App() {
+  const { pokemons, error } = usePokemon();
+  const [search, setSearch] = useState("");
 
   const filteredPokemons = pokemons.filter((pokemon) => {
     const query = search.toLowerCase();
@@ -17,16 +20,15 @@ export const App = () => {
     return <p>Error: {error}</p>;
   }
 
-  return;
-  <>
-    <h1>G1 Pokedex from Bulbasaur to Mew</h1>
-    <SearchBar value={search} onChange={setSearch} />
-    <div>
-      {filteredPokemons.map((pokemon) => (
-        <PokemonCard key={pokemon.id} pokemon={pokemon} />
-      ))}
-    </div>
-  </>;
-};
-
-// git commit -m "feat: add search functionality to filter pokemons by name or id"
+  return (
+    <>
+      <h1>G1 Pokedex from Bulbasaur to Mew</h1>
+      <SearchBar value={search} onChange={setSearch} />
+      <div>
+        {filteredPokemons.map((pokemon) => (
+          <PokemonCard key={pokemon.id} pokemon={pokemon} />
+        ))}
+      </div>
+    </>
+  );
+}

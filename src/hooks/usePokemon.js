@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { fetchG1Pokemons } from "../api/api";
 
-export const userPokemon = () => {
+export const usePokemon = () => {
   const [pokemons, setPokemons] = useState([]);
   const [error, setError] = useState(null);
 
