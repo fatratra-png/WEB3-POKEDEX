@@ -13,7 +13,7 @@ export default function App() {
     <main className="app">
       <header className="header">
         <h1>G1 Pokedex</h1>
-        <p className="subtitle">Generation 1 — Bulbasaur to Mew</p>
+        <p className="subtitle"> 1st Generation — From Bulbasaur to Mew</p>
       </header>
       <section className="grid">
         {pokemons.map((pokemon) => (
