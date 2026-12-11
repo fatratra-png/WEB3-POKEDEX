@@ -1,4 +1,4 @@
-export const TYPE_COLORS = {
+export const TYPE_COLORS: Record<string, string> = {
   normal: "#A8A878",
   fire: "#F08030",
   water: "#6890F0",
