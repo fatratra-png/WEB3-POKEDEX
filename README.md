@@ -5,7 +5,7 @@
 <h1 align="center">CATCH THEM ALL</h1>
 
 <p align="center">
-  A simple Pokédex for the original 151 Pokémon, shown as trading cards.<br />
+  A simple Pokédex, where pokemons are shown as trading cards.<br />
   Built with Next.js, TypeScript and the <a href="https://pokeapi.co">PokéAPI</a>.
 </p>
 
