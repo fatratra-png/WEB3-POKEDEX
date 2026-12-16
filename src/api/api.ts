@@ -4,6 +4,7 @@ export type Pokemon = {
   id: number;
   name: string;
   image: string;
+  shiny: string;
   types: string[];
   description: string;
   hp: number;
@@ -38,7 +39,7 @@ export const fetchPokemonDetails = async (url: string): Promise<Pokemon> => {
   const data: {
     id: number;
     name: string;
-    sprites: { other: { "official-artwork": { front_default: string } } };
+    sprites: { other: { "official-artwork": { front_default: string; front_shiny: string } } };
     types: { type: NamedResource }[];
     stats: { base_stat: number; stat: NamedResource }[];
     height: number; // decimetres
@@ -52,6 +53,7 @@ export const fetchPokemonDetails = async (url: string): Promise<Pokemon> => {
     id: data.id,
     name: data.name,
     image: data.sprites.other["official-artwork"].front_default,
+    shiny: data.sprites.other["official-artwork"].front_shiny,
     types: data.types.map((type) => type.type.name),
     description,
     hp: stat("hp"),

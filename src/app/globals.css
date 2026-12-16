@@ -322,6 +322,147 @@ body {
   color: var(--ink);
 }
 
+/* Pokédex preview: red device body, sensor lens, light screen framed in navy */
+.dex {
+  width: min(92vw, 420px);
+  max-height: 92vh;
+  padding: 0; /* the body carries the padding, so a click on the dialog itself = backdrop */
+  border: 4px solid var(--navy);
+  border-radius: 20px 20px 20px 48px;
+  background: linear-gradient(180deg, #ee1b3f, var(--dex-red) 60%, #c00826);
+  box-shadow: 0 8px 0 var(--navy);
+}
+
+.dex::backdrop {
+  background: rgba(29, 44, 94, 0.6);
+}
+
+.dex-body {
+  position: relative;
+  padding: 72px 24px 24px;
+  color: #fff;
+}
+
+.dex-lens {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px var(--navy);
+  background: radial-gradient(circle at 35% 35%, #b9e3ff 0 12%, #3fa9f5 30%, #1565c0 75%);
+}
+
+.dex-screen {
+  display: grid; /* both images share the same cell, stacked */
+  padding: 12px;
+  border: 10px solid #dedede;
+  border-radius: 8px 8px 8px 32px;
+  background: radial-gradient(circle at 50% 40%, #fff, color-mix(in srgb, var(--type) 35%, var(--screen)));
+  box-shadow: inset 0 0 0 3px var(--navy);
+}
+
+.dex-screen img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.25s;
+}
+
+/* Shiny hidden by default, shown when the screen is hovered or focused */
+.dex-screen .shiny { opacity: 0; }
+.dex-screen:hover .shiny,
+.dex-screen:focus-visible .shiny { opacity: 1; }
+.dex-screen:hover .normal,
+.dex-screen:focus-visible .normal { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dex-screen img { transition: none; }
+}
+
+.dex-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.dex h2 {
+  margin: 12px 0 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  color: var(--pika-yellow);
+  -webkit-text-stroke: 2px var(--navy);
+  paint-order: stroke fill;
+  text-transform: capitalize;
+}
+
+.dex h2 span {
+  font-size: 18px;
+}
+
+.dex-types {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.dex-types .type {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--navy);
+  background: var(--c);
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.dex-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--navy);
+  text-align: center;
+}
+
+.dex-stats dt { font-size: 11px; opacity: 0.8; }
+.dex-stats dd { margin: 0; font-weight: 800; }
+
+.dex-description {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--screen);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.dex-close {
+  display: block;
+  margin: 16px 0 0 auto;
+  padding: 8px 18px;
+  border: 3px solid var(--navy);
+  border-radius: 999px;
+  background: var(--pika-yellow);
+  box-shadow: 0 3px 0 var(--navy);
+  font: inherit;
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.dex :focus-visible {
+  outline-color: #fff;
+}
+
 /* Always reachable, no scroll animation */
 .to-top {
   position: fixed;
