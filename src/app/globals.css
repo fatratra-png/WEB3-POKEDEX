@@ -124,7 +124,8 @@ body {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  /* As many columns as fit, each at least 240px (narrowest width where a card's content fits) */
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -136,28 +137,11 @@ body {
   flex: 1;
 }
 
-@media (max-width: 1200px) {
-  .grid { grid-template-columns: repeat(4, 1fr); }
-}
-
-@media (max-width: 860px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-}
-
-@media (max-width: 400px) {
-  .grid { grid-template-columns: 1fr; }
-}
-
 /* Trading-card look: yellow border, textured type-coloured face, metallic art frame */
 .card {
   --gold: #f4cf2f;
   --gold-dark: #b8901a;
   --rule: color-mix(in srgb, var(--navy) 25%, transparent);
-  aspect-ratio: 63 / 88; /* real card proportions; grows if the text is longer */
   display: flex;
   padding: 10px;
   background: linear-gradient(135deg, #f9de55, var(--gold) 40%, #e3b923);
