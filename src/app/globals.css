@@ -148,6 +148,7 @@ body {
   border: 1px solid var(--gold-dark);
   border-radius: 14px;
   box-shadow: 0 4px 0 var(--gold-dark);
+  cursor: pointer;
 }
 
 .card .face {
