@@ -19,6 +19,10 @@
   <img src="docs/screenshots/home.png" alt="Home page: the Pokédex header, the search field and the first trading cards" width="900" />
 </p>
 
+<p align="center">
+  <a href="https://fatratra-png.github.io/WEB3-POKEDEX/"><strong>Live demo</strong></a>
+</p>
+
 ## Features
 
 - **Trading cards**: every Pokémon of the first generation as a card with its artwork, HP, attack, defense, height, weight, types and Pokédex entry. The card colour follows the Pokémon's main type.
@@ -66,6 +70,10 @@ Lint:
 ```bash
 npm run lint
 ```
+
+## Deployment
+
+Every push to `main` builds a static export and publishes it to GitHub Pages ([workflow](.github/workflows/deploy.yml)).
 
 ## How it works
 
